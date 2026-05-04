@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+    }
+
+    nav {
+      background: linear-gradient(90deg, #0f0c29, #302b63);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav ul a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    nav ul a:hover {
+      color: white;
+    }
+
+    #home {
+       background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    #home h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    #home h1 span {
+      color: #e94560;
+    }
+
+    #home p {
+      font-size: 18px;
+      color: #aaa;
+      margin-bottom: 30px;
+    }
+
+    #home a {
+      background: linear-gradient(135deg, #e94560, #f5a623);
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    #home a:hover {
+      background-color:  linear-gradient(135deg, #f5a623, #e94560);
+    }
+
+    section {
+      padding: 60px 40px;
+    }
+
+    section h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #1a1a2e;
+    }
+
+    .underline {
+      width: 50px;
+      height: 4px;
+      background-color: #e94560;
+      margin-bottom: 30px;
+    }
+
+    #about {
+      background-color: #f9f9f9;
+    }
+
+    #about p {
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 700px;
+      color: #555;
+    }
+
+    #about ul {
+      margin-top: 20px;
+      list-style: none;
+      font-size: 15px;
+      color: #444;
+      line-height: 2;
+    }
+
+    #about ul li span {
+      font-weight: bold;
+      color: #1a1a2e;
+    }
+
+    #skills {
+      background-color: #fff;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .skill-box {
+      background-color: #1a1a2e;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    #projects {
+      background-color: #f9f9f9;
+    }
+
+    .projects-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px;
+      width: 280px;
+    }
+
+    .project-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #1a1a2e;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .project-card .tag {
+      display: inline-block;
+      margin-top: 12px;
+      background-color: #e94560;
+      color: white;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    #contact {
+      background-color: #fff;
+    }
+
+    .contact-info {
+      font-size: 16px;
+      line-height: 2.2;
+      color: #444;
+    }
+
+    .contact-info a {
+      color: #e94560;
+      text-decoration: none;
+    }
+
+    footer {
+      background-color: #1a1a2e;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">MyPortfolio</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <h1>Hi, I'm <span>MOHD ALI</span></h1>
+    <p> B Tech AI&DS | Web Developer </p>
+    <a href="#contact">Contact Me</a>
+  </section>
+
+  <section id="about">
+    
+    <h2>About Me</h2>
+      <img src="mo ali.png" alt="My Photo" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 20px;">
+    <div class="underline"></div>
+    <p>
+      I am a passionate engineering student interested in web development.
+      I recently completed a 10-day training in web technologies and built
+      this portfolio to showcase what I have learned.
+    </p>
+    <ul>
+      <li><span>Name:</span> Mohd Ali </li>
+      <li><span>College:</span> Sistech (GN) </li>
+      <li><span>Branch:</span> AI & DS </li>
+      <li><span>Email:</span> s.moali6611@gmail.com</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="underline"></div>
+    <div class="skills-list">
+      <div class="skill-box">HTML</div>
+      <div class="skill-box">CSS</div>
+      <div class="skill-box">JavaScript</div>
+      <div class="skill-box">C Language</div>
+      <div class="skill-box">Python (Basics)</div>
+      <div class="skill-box">Git & GitHub</div>
+      <div class="skill-box">Flutter</div>
+    </div>
+  </section>
+
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="underline"></div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>A personal portfolio website made using HTML and CSS to showcase my skills and projects.</p>
+        <span class="tag">HTML / CSS</span>
+      </div>
+
+     <a href="calculator.html" target="_blank" class="project-link">
+  <div class="project-card">
+    <h3>Project 2 Calculator</h3>
+    <p>A simple calculator built using HTML and CSS that performs basic arithmetic operations.</p>
+    <span class="tag">HTML / CSS </span>
+  </div>
+</a> 
+
+    <a href="form.html" target="_blank" class="project-link">
+      <div class="project-card">
+        <h3>Project 3 Form</h3>
+        <p>A simple HTML form that collects user input using basic fields like name, email, and message.
+</p>
+        <span class="tag">HTML</span>
+      </div>
+</a>
+
+     <a href="carrent.html" target="_blank" class="project-link">
+  <div class="project-card">
+    <h3>Project 4 website</h3>
+    <p>A simple car rental website built using HTML and CSS .</p>
+    <span class="tag">HTML / CSS </span>
+  </div>
+</a> 
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="underline"></div>
+    <div class="contact-info">
+      <p>📧 Email: <a href="mailto:s.moali6611@gmail.com">s.moali6611@gmail.com</a></p>
+      <p>📱 Phone: +91 9301820299</p>
+      <p>🔗 LinkedIn: <a href="#">linkedin.com/in/MO ali</a></p>
+      <p>🐙 GitHub: <a href="#">github.com/MO ALI</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p> Mo Ali. 74668 .</p>
+  </footer>
+<a href="#home" id="top-btn">&#8679;</a>
+
+  <a href="#home" id="top-btn">&#8679;</a>
+
+<style>
+  #top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #e94560;
+    color: white;
+    font-size: 28px;
+    width: 45px;
+    height: 45px;
+    text-align: center;
+    line-height: 45px;
+    border-radius: 50%;
+    text-decoration: none;
+
+    animation: bounce 2s infinite;
+  }
+
+  #top-btn:hover {
+    background-color: #1a1a2e;
+    transform: scale(1.2);
+    transition: 0.3s;
+  }
+
+  @keyframes bounce {
+    0%   { bottom: 30px; }
+    50%  { bottom: 42px; }
+    100% { bottom: 30px; }
+  }
+
+  .skill-box:hover {
+    background-color: #e94560;
+    transform: scale(1.1);
+    transition: 0.3s;
+    cursor: pointer;
+  }
+
+  .project-card:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transform: translateY(-5px);
+    transition: 0.3s;
+  }
+</style>
+</style>
+</body>
+</html>

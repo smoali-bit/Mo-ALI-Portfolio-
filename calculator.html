@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0f0f11;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .card {
+    width: 280px;
+    background: #18181c;
+    border: 1px solid #2a2a30;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: #111115;
+    border: 1px solid #2a2a30;
+    border-radius: 6px;
+    color: #f0ede8;
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    padding: 10px 12px;
+    outline: none;
+    margin-bottom: 10px;
+  }
+
+  input[type="text"]:focus { border-color: #c9a84c; }
+
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    color: #f0ede8;
+    font-size: 15px;
+  }
+
+  .radio-group label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  button {
+    background: #1e1e24;
+    border: 1px solid #2a2a30;
+    border-radius: 6px;
+    color: #f0ede8;
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    padding: 11px 0;
+    cursor: pointer;
+  }
+
+  .clear-btn { color: #c0614e; }
+
+  .result-box {
+    width: 100%;
+    background: #0c0c0e;
+    border: 1px solid #a07830;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 20px;
+    color: #c9a84c;
+    min-height: 46px;
+    margin-bottom: 10px;
+  }
+
+  .result-box.empty { color: #6b6870; font-size: 13px; }
+  .result-box.error { color: #c0614e; font-size: 13px; }
+
+  .eq-btn {
+    width: 100%;
+    background: #c9a84c;
+    border: none;
+    border-radius: 6px;
+    color: #0f0f11;
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    padding: 12px 0;
+    cursor: pointer;
+  }
+
+  .eq-btn:hover { background: #e0c070; }
+</style>
+</head>
+<body>
+<div class="card">
+  <input type="text" id="num1" placeholder="First number" onfocus="setFocus('num1')">
+  <input type="text" id="num2" placeholder="Second number" onfocus="setFocus('num2')">
+
+  <div class="radio-group">
+    <label><input type="radio" name="op" value="+"> + Add</label>
+    <label><input type="radio" name="op" value="-"> − Subtract</label>
+    <label><input type="radio" name="op" value="*"> × Multiply</label>
+    <label><input type="radio" name="op" value="/"> ÷ Divide</label>
+  </div>
+
+  <div class="result-box empty" id="result">—</div>
+
+  <div class="numpad">
+    <button onclick="appendNumber('7')">7</button>
+    <button onclick="appendNumber('8')">8</button>
+    <button onclick="appendNumber('9')">9</button>
+    <button onclick="appendNumber('4')">4</button>
+    <button onclick="appendNumber('5')">5</button>
+    <button onclick="appendNumber('6')">6</button>
+    <button onclick="appendNumber('1')">1</button>
+    <button onclick="appendNumber('2')">2</button>
+    <button onclick="appendNumber('3')">3</button>
+    <button onclick="appendNumber('0')">0</button>
+    <button onclick="appendNumber('.')">.</button>
+    <button class="clear-btn" onclick="clearAll()">C</button>
+  </div>
+
+  <button class="eq-btn" onclick="calculate()">=</button>
+</div>
+
+<script>
+  let activeInput = 'num1';
+  function setFocus(id) { activeInput = id; }
+  function appendNumber(n) {
+    const el = document.getElementById(activeInput);
+    if (n === '.' && el.value.includes('.')) return;
+    el.value += n;
+  }
+  function clearAll() {
+    document.getElementById('num1').value = '';
+    document.getElementById('num2').value = '';
+    document.querySelectorAll('input[name="op"]').forEach(r => r.checked = false);
+    const r = document.getElementById('result');
+    r.textContent = '—';
+    r.className = 'result-box empty';
+  }
+  function calculate() {
+    const a = parseFloat(document.getElementById('num1').value);
+    const b = parseFloat(document.getElementById('num2').value);
+    const r = document.getElementById('result');
+    const opEl = document.querySelector('input[name="op"]:checked');
+    if (!opEl) { r.textContent = 'Pick an operator'; r.className = 'result-box error'; return; }
+    if (isNaN(a) || isNaN(b)) { r.textContent = 'Enter valid numbers'; r.className = 'result-box error'; return; }
+    const op = opEl.value;
+    if (op === '/' && b === 0) { r.textContent = 'Cannot divide by zero'; r.className = 'result-box error'; return; }
+    const map = { '+': a+b, '-': a-b, '*': a*b, '/': a/b };
+    r.textContent = parseFloat(map[op].toFixed(10));
+    r.className = 'result-box';
+  }
+</script>
+</body>
+</html>
